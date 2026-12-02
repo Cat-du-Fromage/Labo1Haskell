@@ -86,6 +86,13 @@ initState config seed = placeApple (placeObstacles GameState
         stateSnake = initSnake config,
         stateDirection = Right',
         stateStatus = Running,
+        -- [Types and data modelling] [-0.1]
+        -- `(-1, -1)` is a sentinel standing for "no apple yet",
+        -- a position the type allows but the game never means. It is replaced
+        -- at once by `placeApple`, but `GameState.stateApple` is a plain
+        -- `Position` for the whole game: on a full grid `placeApple` leaves the
+        -- previous apple in place (inside the snake). `Maybe Position` says
+        -- "there may be no apple" in the type.
         stateApple = (-1, -1), -- remplacée tout de suite par placeApple
         stateSeed = seed,
         stateScore = 0,

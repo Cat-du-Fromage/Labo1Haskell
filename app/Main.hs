@@ -1,3 +1,13 @@
+-- [Correctness and testing] [-0.1]
+-- The game logic, the arguments and the random generator are
+-- well tested in tests/Tests.hs (46 checks), but nothing automated covers the
+-- rest: `handleKeys` and `mapKeysToDirection` are pure and carry rules (last
+-- key wins, wasd and zqsd, pause on 'p') but live in this executable module,
+-- which the test file cannot import; `Screen.renderGame` is pure and never
+-- checked either (grid drawing, head and body characters, score line, status
+-- messages); the exit codes of `main` are not checked. The game behaves
+-- correctly when run by hand, so the penalty is small.
+
 ----------
 -- Main.hs
 -- Couche I/O
